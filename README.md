@@ -21,6 +21,8 @@ Please use either Ubuntu / Debian based distro to build ``` UBUNTU 22.04 / DEBIA
 ### JOIN OUR OFFICIAL TELEGRAM GROUP 
 ```TELEGRAM```: [Join Group](//t.me/adreno_driver)
 
+..
+
 # App Compatibility
 
 | Name                                            | Status | Notes                                                                                                                     |
@@ -32,6 +34,8 @@ Please use either Ubuntu / Debian based distro to build ``` UBUNTU 22.04 / DEBIA
 | MMJR2 Dolphin Emulator                          | ✅     | Tested by [V3KT0R-87](//github.com/V3KT0R-87)<br>Working.                                                                 |
 | PPSSPP                                          | ✅     | Tested by [V3KT0R-87](//github.com/V3KT0R-87)<br>Working.                                                                 |
 | ANGLE (com.android.angle)                       | ✅     |                                                                                                                           |
+
+..
 
 # CREDITS 
 
