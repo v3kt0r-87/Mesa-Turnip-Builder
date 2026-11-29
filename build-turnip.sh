@@ -198,8 +198,11 @@ patchelf --set-soname "$DRIVER_FILE" "$DRIVER_FILE"
 
 echo "Prepare magisk module structure..." $'\n'
 p1="system/vendor/lib64/hw"
+p2="vendor/lib64/hw"
 mkdir -p "$magiskdir/$p1"
+mkdir -p "$magiskdir/$p2"
 cp "$workdir/vulkan.adreno.so" "$magiskdir/$p1/"
+cp "$workdir/vulkan.adreno.so" "$magiskdir/$p2/"
 cd "$magiskdir"
 
 meta="META-INF/com/google/android"
@@ -301,6 +304,11 @@ ui_print ""
 sleep 1.25
 set_perm_recursive $MODPATH/system 0 0 0755 0644
 set_perm $MODPATH/system/vendor/lib64/hw/vulkan.adreno.so 0 0 0644 u:object_r:same_process_hal_file:s0
+
+if [ -d "$MODPATH/vendor" ]; then
+    set_perm_recursive $MODPATH/vendor 0 0 0755 0644
+    set_perm $MODPATH/vendor/lib64/hw/vulkan.adreno.so 0 0 0644 u:object_r:same_process_hal_file:s0
+fi
 
 ui_print ""
 ui_print " Cleaning GPU Cache ... Please wait!"
