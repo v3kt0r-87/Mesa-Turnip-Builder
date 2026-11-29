@@ -29,7 +29,7 @@ Check the [Notes](#notes) section below for prerequisites.
 | Dolphin Emulator | Working | Tested by [@V3KT0R-87](https://github.com/V3KT0R-87) |
 | PPSSPP | Working | Tested by [@V3KT0R-87](https://github.com/V3KT0R-87) |
 | ANGLE (com.android.angle) | Working | |
-| Call of Duty: Warzone Mobile | Working | Tested by [@SeniorFurry](https://t.me/SeniorFurry)<br>Texture bugs, poor performance |
+| Call of Duty: Warzone Mobile | Working , EOL | Tested by [@SeniorFurry](https://t.me/SeniorFurry)<br>Texture bugs, poor performance |
 | Hitman: Blood Money – Reprisal | Working | Tested by [@V3KT0R-87](https://github.com/V3KT0R-87)<br>60 fps, medium graphics |
 
 ## Notes
