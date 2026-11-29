@@ -269,7 +269,7 @@ cat <<EOF >"module.prop"
 id=turnip-mesa
 name=Freedreno Turnip Vulkan Driver STABLE
 version=v${mesa_ver}
-versionCode=20261120
+versionCode=20261129
 author=V3KT0R-87
 description=Turnip is an open-source vulkan driver for devices with Adreno 6xx-8xx GPUs.
 updateJson=https://raw.githubusercontent.com/v3kt0r-87/Mesa-Turnip-Builder/refs/heads/stable/update.json

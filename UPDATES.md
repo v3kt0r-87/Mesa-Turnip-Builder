@@ -1,3 +1,23 @@
+**Nov 29, 2026**: Mesa v26.3.1 Hotfix (KernelSU & APatch OverlayFS)
+
+## KernelSU, Magisk, and APatch supported
+## Android 14 and above required to install
+
+* 🛠️ **KernelSU & APatch Fix:** Added native `/vendor` partition layout alongside `/system/vendor` with appropriate SELinux contexts, resolving module overlay issues on devices with dedicated vendor partitions (e.g. Lenovo Legion Y700).
+* ✅ **Turnip (Vulkan driver):** Mesa 26.3.1 stable.
+* 🎮 Full compatibility and performance optimizations for Qualcomm Adreno GPUs.
+
+### 🛠️ Build Info
+* 🧼 All binaries **stripped using `llvm-strip`** to reduce size and remove debug info.
+* ⚙️ Compiled using **Android NDK r30**.
+
+### 🤝 Credits
+* **Build & Maintenance:** [**v3kt0r-87 (Shankar Vallabhan)**](https://github.com/v3kt0r-87)
+* **Telegram:** [@VEKTOR_87](https://t.me/VEKTOR_87)
+* **Community Group:** [adreno_driver](https://t.me/adreno_driver_support_group)
+
+---
+
 **Nov 20, 2026**: Updated Mesa to v26.3.1
 
 ## KernelSU, Magisk, and APatch supported
