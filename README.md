@@ -46,4 +46,4 @@ This project wouldn't be possible without the help of these people:
 
 - [@MrMiy4mo](https://github.com/ilhan-athn7) for creating the Turnip build script and letting me modify and learn from it.
 - [@Mesa3D Team](https://gitlab.freedesktop.org/mesa/mesa) for the graphics driver stack.
-- [Adreno Driver Support Group](https://t.me/adreno_driver) for testing and sharing benchmarks.
+- [Adreno Driver Support Group](https://t.me/adreno_driver_support_group) for testing and sharing benchmarks.
