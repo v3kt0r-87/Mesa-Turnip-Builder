@@ -253,7 +253,7 @@ EOF
 
 cat <<EOF >"module.prop"
 id=turnip-mesa
-name=Freedreno Turnip Vulkan Driver STABLE
+name=Freedreno Turnip Vulkan Driver GCC
 version=v${mesa_ver}-gcc
 versionCode=20261202
 author=V3KT0R-87
@@ -340,7 +340,7 @@ else
  cat <<EOF > "$META_FILE"
 {
   "schemaVersion": 1,
-  "name": "Freedreno Turnip Driver ${mesa_ver}",
+  "name": "Freedreno Turnip Driver ${mesa_ver}-gcc",
   "description": "Compiled using Android GCC (AmanoTeam)",
   "author": "v3kt0r-87",
   "packageVersion": "3",
