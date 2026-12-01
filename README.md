@@ -6,10 +6,12 @@ Simple Bash script to build Turnip Vulkan drivers for Magisk,KernelSU and Androi
 
 ## Branches
 
+Both `stable` (Android NDK) and `test-gcc` (GCC 16 + LLD) are verified stable. `test-gcc` reduces the toolchain download by ~491 MiB (~214 MiB vs. ~704 MiB for NDK r30) and is planned to become the default branch.
+
 | Branch | Toolchain | Output Archives | Status |
 |---|---|---|---|
-| `stable` | Android NDK (r30 / Clang + LLD) | `Turnip-<ver>-MAGISK-KSU.zip`<br>`Turnip-<ver>-EMULATOR.zip` | Default (Production) |
-| `test-gcc` | [AmanoTeam/android-gcc-cross](https://github.com/AmanoTeam/android-gcc-cross) (GCC + LLD) | `Turnip-<ver>-gcc-MAGISK-KSU.zip`<br>`Turnip-<ver>-gcc-EMULATOR.zip` | Testing (planned default once stabilized) |
+| `stable` | Android NDK (r30 / Clang + LLD) | `Turnip-<ver>-MAGISK-KSU.zip`<br>`Turnip-<ver>-EMULATOR.zip` | Stable (current default) |
+| `test-gcc` | [AmanoTeam/android-gcc-cross](https://github.com/AmanoTeam/android-gcc-cross) (GCC 16 + LLD) | `Turnip-<ver>-gcc-MAGISK-KSU.zip`<br>`Turnip-<ver>-gcc-EMULATOR.zip` | Stable (soon to be default) |
 
 ## What's New
 
