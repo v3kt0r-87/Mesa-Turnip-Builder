@@ -22,8 +22,8 @@ magiskdir="$workdir/turnip_module"      # Directory to create the Magisk module
 DRIVER_FILE="vulkan.turnip.so"          # Output Vulkan Driver (emulator)
 META_FILE="meta.json"                   # Metadata
 
-ZIP_FILE_MAGISK="Turnip-${mesa_ver}-MAGISK-KSU.zip"
-ZIP_FILE_EMULATOR="Turnip-${mesa_ver}-EMULATOR.zip" 
+ZIP_FILE_MAGISK="Turnip-${mesa_ver}-gcc-MAGISK-KSU.zip"
+ZIP_FILE_EMULATOR="Turnip-${mesa_ver}-gcc-EMULATOR.zip" 
 
 # List of required packages to build the Turnip driver
 deps="meson ninja patchelf unzip curl flex bison zip gcc g++ lld tar xz ccache pkg-config"
