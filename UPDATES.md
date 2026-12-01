@@ -1,17 +1,37 @@
+**Dec 02, 2026**: Mesa v26.3.1 (Android GCC 16 + LLD)
+
+## KernelSU, Magisk, and APatch supported
+## Android 14 and above required to install
+
+* **Toolchain Switch (No NDK):** Built with `AmanoTeam/android-gcc-cross` (GCC 16.2.1 + Bionic sysroot) and `ld.lld` 23.1.5 instead of Android NDK, reducing the toolchain download by ~491 MiB.
+* **Turnip (Vulkan driver):** Mesa 26.3.1 stable with AArch64 TLSDESC (`-mtls-dialect=desc`) and static C++ runtime (`-static-libstdc++`).
+* **KernelSU & APatch:** Includes both `/vendor` and `/system/vendor` layouts with `same_process_hal_file` SELinux contexts.
+
+### Build Info
+* All binaries stripped using `aarch64-unknown-linux-android-strip --strip-unneeded`.
+* Compiled using **GCC 16.2.1** (`AmanoTeam/android-gcc-cross`) and linked with **LLD 23.1.5**.
+
+### Credits
+* **Build & Maintenance:** [**v3kt0r-87 (Shankar Vallabhan)**](https://github.com/v3kt0r-87)
+* **Telegram:** [@VEKTOR_87](https://t.me/VEKTOR_87)
+* **Community Group:** [adreno_driver](https://t.me/adreno_driver_support_group)
+
+---
+
 **Nov 29, 2026**: Mesa v26.3.1 Hotfix (KernelSU & APatch OverlayFS)
 
 ## KernelSU, Magisk, and APatch supported
 ## Android 14 and above required to install
 
-* 🛠️ **KernelSU & APatch Fix:** Added native `/vendor` partition layout alongside `/system/vendor` with appropriate SELinux contexts, resolving module overlay issues on devices with dedicated vendor partitions (e.g. Lenovo Legion Y700).
-* ✅ **Turnip (Vulkan driver):** Mesa 26.3.1 stable.
-* 🎮 Full compatibility and performance optimizations for Qualcomm Adreno GPUs.
+* **KernelSU & APatch Fix:** Added native `/vendor` partition layout alongside `/system/vendor` with appropriate SELinux contexts, resolving module overlay issues on devices with dedicated vendor partitions (e.g. Lenovo Legion Y700).
+* **Turnip (Vulkan driver):** Mesa 26.3.1 stable.
+* Full compatibility and performance optimizations for Qualcomm Adreno GPUs.
 
-### 🛠️ Build Info
-* 🧼 All binaries **stripped using `llvm-strip`** to reduce size and remove debug info.
-* ⚙️ Compiled using **Android NDK r30**.
+### Build Info
+* All binaries **stripped using `llvm-strip`** to reduce size and remove debug info.
+* Compiled using **Android NDK r30**.
 
-### 🤝 Credits
+### Credits
 * **Build & Maintenance:** [**v3kt0r-87 (Shankar Vallabhan)**](https://github.com/v3kt0r-87)
 * **Telegram:** [@VEKTOR_87](https://t.me/VEKTOR_87)
 * **Community Group:** [adreno_driver](https://t.me/adreno_driver_support_group)
@@ -23,16 +43,16 @@
 ## KernelSU, Magisk, and APatch supported
 ## Android 14 and above required to install
 
-* ✅ **Turnip (Vulkan driver)** upgraded to **Mesa 26.3.1**, synced with latest upstream changes.
-* ⚡ Continued **performance improvements** and **bug fixes** for various Vulkan games and applications.
-* 🎮 Enhanced compatibility and support for newer **Qualcomm Adreno GPUs**.
-* 🧩 Additional tuning for Android-specific driver quirks and rendering edge cases.
+* **Turnip (Vulkan driver)** upgraded to **Mesa 26.3.1**, synced with latest upstream changes.
+* Continued **performance improvements** and **bug fixes** for various Vulkan games and applications.
+* Enhanced compatibility and support for newer **Qualcomm Adreno GPUs**.
+* Additional tuning for Android-specific driver quirks and rendering edge cases.
 
-### 🛠️ Build Info
-* 🧼 All binaries **stripped using `llvm-strip`** to reduce size and remove debug info.
-* ⚙️ Compiled using **Android NDK r30**.
+### Build Info
+* All binaries **stripped using `llvm-strip`** to reduce size and remove debug info.
+* Compiled using **Android NDK r30**.
 
-### 🤝 Credits
+### Credits
 * **Build & Maintenance:** [**v3kt0r-87 (Shankar Vallabhan)**](https://github.com/v3kt0r-87)
 * **Telegram:** [@VEKTOR_87](https://t.me/VEKTOR_87)
 * **Community Group:** [adreno_driver](https://t.me/adreno_driver_support_group)
