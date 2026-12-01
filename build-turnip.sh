@@ -5,9 +5,9 @@ green='\033[0;32m'
 red='\033[0;31m'
 nocolor='\033[0m'
 
-# Define Android NDK version and download URL
-ndkdir="android-ndk-r30"
-ndkver="https://dl.google.com/android/repository/${ndkdir}-linux.zip"
+# Define Android GCC toolchain download URL
+gccdir="android-gcc-cross"
+gccver="https://github.com/AmanoTeam/android-gcc-cross/releases/latest/download/x86_64-unknown-linux-gnu.tar.xz"
 sdkver="34"
 
 # Define Mesa version and download URL
@@ -26,7 +26,7 @@ ZIP_FILE_MAGISK="Turnip-${mesa_ver}-MAGISK-KSU.zip"
 ZIP_FILE_EMULATOR="Turnip-${mesa_ver}-EMULATOR.zip" 
 
 # List of required packages to build the Turnip driver
-deps="meson ninja patchelf unzip curl flex bison zip clang ccache pkg-config"
+deps="meson ninja patchelf unzip curl flex bison zip gcc g++ lld tar xz ccache pkg-config"
 [ -t 1 ] && clear || true
 
 echo "Checking system for required dependencies..."
@@ -71,15 +71,15 @@ fi
 echo "Creating and entering the work directory..." $'\n'
 mkdir -p "$workdir" && cd "$_"
 
-# Download Android NDK
-echo "Downloading Android NDK..." $'\n'
-curl -sSL --fail "$ndkver" --output "$ndkdir".zip
+# Download Android GCC toolchain
+echo "Downloading Android GCC toolchain..." $'\n'
+curl -sSL --fail "$gccver" --output "${gccdir}.tar.xz"
 
 [ -t 1 ] && clear || true
 
-echo "Extracting Android NDK..." $'\n'
-unzip "$ndkdir".zip &> /dev/null
-rm -f "$ndkdir".zip
+echo "Extracting Android GCC toolchain..." $'\n'
+tar -xf "${gccdir}.tar.xz"
+rm -f "${gccdir}.tar.xz"
 
 # Download Mesa source
 echo "Downloading Latest Mesa source ..." $'\n'
@@ -92,42 +92,30 @@ unzip "$mesadir".zip &> /dev/null
 rm -f "$mesadir".zip
 cd $mesadir
 
-# Set NDK Clang bin directory
-ndk_bin="$workdir/$ndkdir/toolchains/llvm/prebuilt/linux-x86_64/bin"
+# Mesa adds Clang/LLD-only TLS flags for Android SDK >= 29; strip them for GCC/BFD
+sed -i "/-fno-emulated-tls/d; /-Wl,-plugin-opt=-emulated-tls=0/d" meson.build
 
-# Set toolchain variables
-export CC=clang
-export CXX=clang++
-export AR=llvm-ar
-export RANLIB=llvm-ranlib
-export STRIP=llvm-strip
-export OBJDUMP=llvm-objdump
-export OBJCOPY=llvm-objcopy
-export LDFLAGS="-fuse-ld=lld"
-
-# Create a temporary directory for fake cc/c++
-fakecc_dir="$workdir/fake-cc"
-mkdir -p "$fakecc_dir"
-
-# Create symbolic links to NDK-Clang
-ln -sf "$ndk_bin/clang" "$fakecc_dir/cc"
-ln -sf "$ndk_bin/clang++" "$fakecc_dir/c++"
-
-# Prepend both fake-cc and NDK bin to PATH
-export PATH="$fakecc_dir:$ndk_bin:$PATH"
+# Resolve target Android GCC toolchain binaries without polluting host CC/CXX
+export PINO_STATIC_RUNTIME=true
+eval "$(
+    PATH="$workdir/$gccdir/bin:$PATH"
+    source "$workdir/$gccdir/build/autotools/aarch64-unknown-linux-android${sdkver}.sh"
+    printf 'TARGET_CC=%q\nTARGET_CXX=%q\nTARGET_AR=%q\nTARGET_STRIP=%q\n' \
+        "$(command -v "$CC")" "$(command -v "$CXX")" "$(command -v "$AR")" "$(command -v "$STRIP")"
+)"
 
 echo "Creating Meson cross file..." $'\n'
-mkdir -p "$workdir/$ndkdir/pkg-config"
+mkdir -p "$workdir/$gccdir/pkg-config"
 
 cat <<EOF >"android-aarch64.txt"
 [binaries]
-ar = '$ndk_bin/llvm-ar'
-c = ['ccache', '$ndk_bin/aarch64-linux-android$sdkver-clang', '-Wno-deprecated-declarations', '-Wno-gnu-alignof-expression']
-cpp = ['ccache', '$ndk_bin/aarch64-linux-android$sdkver-clang++', '--start-no-unused-arguments', '-fno-exceptions', '-fno-unwind-tables', '-fno-asynchronous-unwind-tables', '-static-libstdc++', '--end-no-unused-arguments', '-Wno-error=c++11-narrowing', '-Wno-deprecated-declarations', '-Wno-gnu-alignof-expression']
-c_ld = '$ndk_bin/ld.lld'
-cpp_ld = '$ndk_bin/ld.lld'
-strip = '$ndk_bin/llvm-strip'
-pkg-config = ['env', 'PKG_CONFIG_LIBDIR=$workdir/$ndkdir/pkg-config', '/usr/bin/pkg-config']
+ar = '$TARGET_AR'
+c = ['ccache', '$TARGET_CC']
+cpp = ['ccache', '$TARGET_CXX', '-fno-exceptions', '-fno-unwind-tables', '-fno-asynchronous-unwind-tables', '-static-libstdc++', '-Wno-error=c++11-narrowing']
+c_ld = 'lld'
+cpp_ld = 'lld'
+strip = '$TARGET_STRIP'
+pkg-config = ['env', 'PKG_CONFIG_LIBDIR=$workdir/$gccdir/pkg-config', '/usr/bin/pkg-config']
 
 [host_machine]
 system = 'android'
@@ -137,21 +125,17 @@ endian = 'little'
 EOF
 
 cat <<EOF >"native.txt"
-[build_machine]
-c = ['ccache', 'clang']
-cpp = ['ccache', 'clang++']
-ar = 'llvm-ar'
-strip = 'llvm-strip'
-c_ld = 'ld.lld'
-cpp_ld = 'ld.lld'
-system = 'linux'
-cpu_family = 'x86_64'
-cpu = 'x86_64'
-endian = 'little'
+[binaries]
+c = ['ccache', 'gcc']
+cpp = ['ccache', 'g++']
+ar = 'ar'
+strip = 'strip'
+c_ld = 'lld'
+cpp_ld = 'lld'
 EOF
 
 echo "Generating build files..." $'\n'
-if ! CC=clang CXX=clang++ meson setup build-android-aarch64 \
+if ! CC=gcc CXX=g++ meson setup build-android-aarch64 \
     --cross-file "$workdir/$mesadir/android-aarch64.txt" \
     --native-file "$workdir/$mesadir/native.txt" \
     -Dbuildtype=release \
@@ -162,6 +146,8 @@ if ! CC=clang CXX=clang++ meson setup build-android-aarch64 \
     -Dvulkan-drivers=freedreno \
     -Dfreedreno-kmds=kgsl \
     -Degl=disabled \
+    -Dc_args=-mtls-dialect=desc \
+    -Dcpp_args=-mtls-dialect=desc \
     -Dstrip=true &> "$workdir/meson_log"; then
     echo -e "$red Meson setup failed! Log: $nocolor"
     cat "$workdir/meson_log"
@@ -186,7 +172,7 @@ cp "$driver_src" "$workdir/libvulkan_freedreno.so"
 cd "$workdir"
 
 # Strip unneeded debug symbols to reduce size from ~60MB+ to ~15-20MB
-"$ndk_bin/llvm-strip" --strip-unneeded libvulkan_freedreno.so
+"$TARGET_STRIP" --strip-unneeded libvulkan_freedreno.so
 
 # Prepare driver files for Magisk and Emulator
 cp libvulkan_freedreno.so vulkan.adreno.so
@@ -355,7 +341,7 @@ else
 {
   "schemaVersion": 1,
   "name": "Freedreno Turnip Driver ${mesa_ver}",
-  "description": "Compiled using Android NDK 30",
+  "description": "Compiled using Android GCC (AmanoTeam)",
   "author": "v3kt0r-87",
   "packageVersion": "3",
   "vendor": "Mesa3D",
@@ -381,8 +367,5 @@ EOF
 
     # Cleanup 
     rm -f "$META_FILE"
-
-    # Clean up fake-cc directory and symbolic links on exit
-    rm -rf "$fakecc_dir"
 
 fi
