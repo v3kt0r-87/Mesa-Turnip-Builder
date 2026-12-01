@@ -1,8 +1,15 @@
 # Freedreno Turnip Builder
 
-### Stable Mesa + Android NDK (r30)
+### Stable Mesa + Android GCC (AmanoTeam + LLD)
 
 Simple Bash script to build Turnip Vulkan drivers for Magisk,KernelSU and Android Emulators.
+
+## Branches
+
+| Branch | Toolchain | Output Archives | Status |
+|---|---|---|---|
+| `stable` | Android NDK (r30 / Clang + LLD) | `Turnip-<ver>-MAGISK-KSU.zip`<br>`Turnip-<ver>-EMULATOR.zip` | Default (Production) |
+| `test-gcc` | [AmanoTeam/android-gcc-cross](https://github.com/AmanoTeam/android-gcc-cross) (GCC + LLD) | `Turnip-<ver>-gcc-MAGISK-KSU.zip`<br>`Turnip-<ver>-gcc-EMULATOR.zip` | Testing (planned default once stabilized) |
 
 ## What's New
 
@@ -38,7 +45,7 @@ Check the [Notes](#notes) section below for prerequisites.
 - Requires Android 14+ (SDK 34+) to install the root module.
 - Supports Magisk v25.2+, KernelSU, and APatch.
 - Recommended build environment: Ubuntu 24.04 / 26.04 or any compatible Linux distribution.
-- Ensure a stable internet connection for downloading the Android NDK and Mesa source.
+- Ensure a stable internet connection for downloading the Android GCC toolchain and Mesa source.
 
 ## Credits
 
