@@ -4,6 +4,13 @@
 
 Simple Bash script to build Turnip Vulkan drivers for Magisk,KernelSU and Android Emulators.
 
+## Branches
+
+| Branch | Toolchain | Output Archives | Status |
+|---|---|---|---|
+| `stable` | Android NDK (r30 / Clang + LLD) | `Turnip-<ver>-MAGISK-KSU.zip`<br>`Turnip-<ver>-EMULATOR.zip` | Default (Production) |
+| `test-gcc` | [AmanoTeam/android-gcc-cross](https://github.com/AmanoTeam/android-gcc-cross) (GCC + LLD) | `Turnip-<ver>-gcc-MAGISK-KSU.zip`<br>`Turnip-<ver>-gcc-EMULATOR.zip` | Testing (planned default once stabilized) |
+
 ## What's New
 
 See the latest changes in [UPDATES.md](UPDATES.md) or grab prebuilts from [Releases](../../releases).
