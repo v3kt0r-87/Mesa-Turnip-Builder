@@ -2,12 +2,13 @@ name: Build Mesa Turnip Driver
 
 on:
   push:
+    branches:
+      - test-gcc
     tags:
       - '*'
   pull_request:
     branches:
-      - stable
-      - main
+      - test-gcc
   workflow_dispatch:
 
 permissions:
@@ -27,13 +28,12 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y \
             build-essential \
-            clang \
             lld \
-            llvm \
             ccache \
             ninja-build \
             patchelf \
             unzip \
+            xz-utils \
             curl \
             flex \
             bison \
