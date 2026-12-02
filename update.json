@@ -2,5 +2,5 @@
     "version": "v26.3.1",
     "versionCode": 20261129,
     "zipUrl": "https://github.com/v3kt0r-87/Mesa-Turnip-Builder/releases/download/29_nov_2026/Turnip-26.3.1-MAGISK-KSU.zip",
-    "changelog": "https://raw.githubusercontent.com/v3kt0r-87/Mesa-Turnip-Builder/refs/heads/stable/UPDATES.md"
+    "changelog": "https://raw.githubusercontent.com/v3kt0r-87/Mesa-Turnip-Builder/refs/heads/legacy-ndk-build/UPDATES.md"
 }
