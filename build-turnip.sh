@@ -16,6 +16,7 @@ mesadir="mesa-mesa-${mesa_ver}"
 mesaver="https://gitlab.freedesktop.org/mesa/mesa/-/archive/mesa-${mesa_ver}/mesa-mesa-${mesa_ver}.zip?ref_type=tags"
 
 # Define working directories
+script_dir="$(cd "$(dirname "$0")" && pwd)"
 workdir="$(pwd)/turnip_workdir"         # Base directory for all operations
 magiskdir="$workdir/turnip_module"      # Directory to create the Magisk module
 
@@ -26,7 +27,7 @@ ZIP_FILE_MAGISK="Turnip-${mesa_ver}-gcc-MAGISK-KSU.zip"
 ZIP_FILE_EMULATOR="Turnip-${mesa_ver}-gcc-EMULATOR.zip" 
 
 # List of required packages to build the Turnip driver
-deps="meson ninja patchelf unzip curl flex bison zip gcc g++ lld tar xz ccache pkg-config"
+deps="meson ninja patchelf unzip curl flex bison zip gcc g++ lld tar xz ccache pkg-config python3"
 [ -t 1 ] && clear || true
 
 echo "Checking system for required dependencies..."
@@ -94,6 +95,9 @@ cd $mesadir
 
 # Mesa adds Clang/LLD-only TLS flags for Android SDK >= 29; strip them for GCC/BFD
 sed -i "/-fno-emulated-tls/d; /-Wl,-plugin-opt=-emulated-tls=0/d" meson.build
+
+# Apply runtime default_env.conf loader patch
+python3 "$script_dir/patches/20-default-env.py"
 
 # Resolve target Android GCC toolchain binaries without polluting host CC/CXX
 export PINO_STATIC_RUNTIME=true
