@@ -3,12 +3,12 @@ name: Build Mesa Turnip Driver
 on:
   push:
     branches:
-      - test-gcc
+      - stable-gcc-build
     tags:
       - '*'
   pull_request:
     branches:
-      - test-gcc
+      - stable-gcc-build
   workflow_dispatch:
 
 permissions:
