@@ -54,5 +54,6 @@ Check the [Notes](#notes) section below for prerequisites.
 This project wouldn't be possible without the help of these people:
 
 - [@MrMiy4mo](https://github.com/ilhan-athn7) for creating the Turnip build script and letting me modify and learn from it.
+- [@Vauzi-17](https://github.com/Vauzi-17) for `20-default-env.py` (runtime `default_env.conf` override and environment loader).
 - [@Mesa3D Team](https://gitlab.freedesktop.org/mesa/mesa) for the graphics driver stack.
 - [Adreno Driver Support Group](https://t.me/adreno_driver_support_group) for testing and sharing benchmarks.

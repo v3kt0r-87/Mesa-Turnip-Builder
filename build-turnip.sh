@@ -16,6 +16,7 @@ mesadir="mesa-mesa-${mesa_ver}"
 mesaver="https://gitlab.freedesktop.org/mesa/mesa/-/archive/mesa-${mesa_ver}/mesa-mesa-${mesa_ver}.zip?ref_type=tags"
 
 # Define working directories
+script_dir="$(cd "$(dirname "$0")" && pwd)"
 workdir="$(pwd)/turnip_workdir"         # Base directory for all operations
 magiskdir="$workdir/turnip_module"      # Directory to create the Magisk module
 
@@ -26,7 +27,7 @@ ZIP_FILE_MAGISK="Turnip-${mesa_ver}-MAGISK-KSU.zip"
 ZIP_FILE_EMULATOR="Turnip-${mesa_ver}-EMULATOR.zip" 
 
 # List of required packages to build the Turnip driver
-deps="meson ninja patchelf unzip curl flex bison zip clang ccache pkg-config"
+deps="meson ninja patchelf unzip curl flex bison zip clang ccache pkg-config python3"
 [ -t 1 ] && clear || true
 
 echo "Checking system for required dependencies..."
@@ -91,6 +92,9 @@ echo "Extracting Mesa source..." $'\n'
 unzip "$mesadir".zip &> /dev/null
 rm -f "$mesadir".zip
 cd $mesadir
+
+# Apply runtime default_env.conf loader patch
+python3 "$script_dir/patches/20-default-env.py"
 
 # Set NDK Clang bin directory
 ndk_bin="$workdir/$ndkdir/toolchains/llvm/prebuilt/linux-x86_64/bin"
