@@ -1,18 +1,21 @@
-**Dec 02, 2026**: Mesa v26.3.1 (Android GCC 16 + LLD)
+**Dec 03, 2026**: Mesa v26.3.1 (Android GCC 16 + LLD)
 
 ## KernelSU, Magisk, and APatch supported
 ## Android 14 and above required to install
 
-* **Toolchain Switch (No NDK):** Built with `AmanoTeam/android-gcc-cross` (GCC 16.2.1 + Bionic sysroot) and `ld.lld` 23.1.5 instead of Android NDK, reducing the toolchain download by ~491 MiB.
+* **Module ID Update (`turnip-mesa-gcc`):** Switched module ID from `turnip-mesa` to `turnip-mesa-gcc` on the new default `stable-gcc-build` branch to separate GCC builds from `legacy-ndk-build`.
+* **Runtime Config Loader (`20-default-env.py`):** Added runtime `default_env.conf` override support (app-specific `Android/data/<package>/files/` or `/sdcard/default_env.conf`, with `turnip_env.log` output) — credits to [@Vauzi-17](https://github.com/Vauzi-17).
+* **Toolchain Switch (No NDK):** Built with `AmanoTeam/android-gcc-cross` (GCC 16.2.1 + Bionic sysroot) and `ld.lld` instead of Android NDK, reducing the toolchain download by ~491 MiB.
 * **Turnip (Vulkan driver):** Mesa 26.3.1 stable with AArch64 TLSDESC (`-mtls-dialect=desc`) and static C++ runtime (`-static-libstdc++`).
 * **KernelSU & APatch:** Includes both `/vendor` and `/system/vendor` layouts with `same_process_hal_file` SELinux contexts.
 
 ### Build Info
 * All binaries stripped using `aarch64-unknown-linux-android-strip --strip-unneeded`.
-* Compiled using **GCC 16.2.1** (`AmanoTeam/android-gcc-cross`) and linked with **LLD 23.1.5**.
+* Compiled using **GCC 16.2.1** (`AmanoTeam/android-gcc-cross`) and linked with **LLD**.
 
 ### Credits
 * **Build & Maintenance:** [**v3kt0r-87 (Shankar Vallabhan)**](https://github.com/v3kt0r-87)
+* **Runtime Env Loader:** [**Vauzi-17**](https://github.com/Vauzi-17)
 * **Telegram:** [@VEKTOR_87](https://t.me/VEKTOR_87)
 * **Community Group:** [adreno_driver](https://t.me/adreno_driver_support_group)
 
