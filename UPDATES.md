@@ -3,7 +3,7 @@
 ## KernelSU, Magisk, and APatch supported
 ## Android 14 and above required to install
 
-* **Release Build Optimization (`b_ndebug=true`):** Enabled `-Db_ndebug=true` in the Meson release configuration to strip runtime `assert()` overhead from hot driver and shader compilation paths.
+* **Release Build Optimization (`-O2`, `b_ndebug=true`):** Switched Meson from `-Dbuildtype=release` (`-O3`) to `-Doptimization=2 -Ddebug=false -Db_ndebug=true` for safer GCC `-O2` codegen without debug symbols or runtime `assert()` overhead.
 * **Turnip (Vulkan driver):** Mesa 26.3.1 stable compiled with Android GCC 16 (`AmanoTeam/android-gcc-cross`), LLD linker, AArch64 TLSDESC (`-mtls-dialect=desc`), and static C++ runtime (`-static-libstdc++`).
 * **KernelSU & APatch:** Includes both `/vendor` and `/system/vendor` layouts with `same_process_hal_file` SELinux contexts.
 

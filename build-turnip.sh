@@ -142,7 +142,8 @@ echo "Generating build files..." $'\n'
 if ! CC=gcc CXX=g++ meson setup build-android-aarch64 \
     --cross-file "$workdir/$mesadir/android-aarch64.txt" \
     --native-file "$workdir/$mesadir/native.txt" \
-    -Dbuildtype=release \
+    -Doptimization=2 \
+    -Ddebug=false \
     -Db_ndebug=true \
     -Dplatforms=android \
     -Dplatform-sdk-version="$sdkver" \
