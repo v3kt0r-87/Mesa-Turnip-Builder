@@ -143,6 +143,7 @@ if ! CC=gcc CXX=g++ meson setup build-android-aarch64 \
     --cross-file "$workdir/$mesadir/android-aarch64.txt" \
     --native-file "$workdir/$mesadir/native.txt" \
     -Dbuildtype=release \
+    -Db_ndebug=true \
     -Dplatforms=android \
     -Dplatform-sdk-version="$sdkver" \
     -Dandroid-stub=true \
@@ -259,7 +260,7 @@ cat <<EOF >"module.prop"
 id=turnip-mesa-gcc
 name=Freedreno Turnip Vulkan Driver GCC
 version=v${mesa_ver}-gcc
-versionCode=20261203
+versionCode=20261204
 author=V3KT0R-87
 description=Turnip is an open-source vulkan driver for devices with Adreno 6xx-8xx GPUs.
 updateJson=https://raw.githubusercontent.com/v3kt0r-87/Mesa-Turnip-Builder/refs/heads/stable-gcc-build/update.json

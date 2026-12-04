@@ -1,6 +1,6 @@
 {
     "version": "v26.3.1-gcc",
-    "versionCode": 20261203,
-    "zipUrl": "https://github.com/v3kt0r-87/Mesa-Turnip-Builder/releases/download/03_dec_2026-gcc/Turnip-26.3.1-gcc-MAGISK-KSU.zip",
+    "versionCode": 20261204,
+    "zipUrl": "https://github.com/v3kt0r-87/Mesa-Turnip-Builder/releases/download/04_dec_2026-gcc/Turnip-26.3.1-gcc-MAGISK-KSU.zip",
     "changelog": "https://raw.githubusercontent.com/v3kt0r-87/Mesa-Turnip-Builder/refs/heads/stable-gcc-build/UPDATES.md"
 }
