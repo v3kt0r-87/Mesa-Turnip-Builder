@@ -54,6 +54,18 @@ for deps_chk in $deps; do
     fi
 done
 
+# Check for required Python modules used by Mesa's meson.build
+if command -v python3 >/dev/null 2>&1; then
+    for pymod in mako yaml packaging; do
+        if python3 -c "import ${pymod}" >/dev/null 2>&1; then
+            echo -e "$green - python3-${pymod} found $nocolor"
+        else
+            echo -e "$red - python3 module '${pymod}' not found. Install with: sudo apt install python3-mako python3-yaml python3-packaging $nocolor"
+            deps_missing=1
+        fi
+    done
+fi
+
 if [ "${deps_missing:-0}" = "1" ]; then
     echo -e "$red Missing or outdated dependencies. Please install them and try again. $nocolor"
     exit 1
