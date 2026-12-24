@@ -11,9 +11,9 @@ gccdir="android-gcc-cross"
 sdkver="34"
 
 # Define Mesa version and download URL
-mesa_ver="26.3.1"
-mesadir="mesa-mesa-${mesa_ver}"
-mesaver="https://gitlab.freedesktop.org/mesa/mesa/-/archive/mesa-${mesa_ver}/mesa-mesa-${mesa_ver}.zip?ref_type=tags"
+mesa_ver="26.3.3"
+mesadir="mesa-${mesa_ver}"
+mesaver="https://archive.mesa3d.org/mesa-${mesa_ver}.tar.xz"
 
 # Define working directories
 script_dir="$(cd "$(dirname "$0")" && pwd)"
@@ -106,14 +106,14 @@ rm -f "${gccdir}.tar.xz"
 
 # Download Mesa source
 echo "Downloading Latest Mesa source ..." $'\n'
-curl -sSL --fail "$mesaver" --output "$mesadir".zip
+curl -sSL --fail "$mesaver" --output "$mesadir".tar.xz
 
 [ -t 1 ] && clear || true
 
 echo "Extracting Mesa source..." $'\n'
-unzip "$mesadir".zip &> /dev/null
-rm -f "$mesadir".zip
-cd $mesadir
+tar -xf "$mesadir".tar.xz
+rm -f "$mesadir".tar.xz
+cd "$mesadir"
 
 # Mesa adds Clang/LLD-only TLS flags for Android SDK >= 29; strip them for GCC/BFD
 sed -i "/-fno-emulated-tls/d; /-Wl,-plugin-opt=-emulated-tls=0/d" meson.build
@@ -283,7 +283,7 @@ cat <<EOF >"module.prop"
 id=turnip-mesa-gcc
 name=Freedreno Turnip Vulkan Driver GCC
 version=v${mesa_ver}-gcc
-versionCode=20261204
+versionCode=20261224
 author=V3KT0R-87
 description=Turnip is an open-source vulkan driver for devices with Adreno 6xx-8xx GPUs.
 updateJson=https://raw.githubusercontent.com/v3kt0r-87/Mesa-Turnip-Builder/refs/heads/stable-gcc-build/update.json

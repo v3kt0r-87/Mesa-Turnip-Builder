@@ -1,3 +1,24 @@
+**Dec 24, 2026**: Mesa v26.3.3 (Android GCC 16 + LLD)
+
+## KernelSU, Magisk, and APatch supported
+## Android 14 and above required to install
+
+* **Turnip (Vulkan driver):** Updated to Mesa 26.3.3 stable, compiled with Android GCC 16 (`AmanoTeam/android-gcc-cross`), LLD linker, AArch64 TLSDESC (`-mtls-dialect=desc`), `-O2` with `b_ndebug=true`, and static C++ runtime (`-static-libstdc++`).
+* **Build Script (Multi-Arch & Mirror):** Added automatic host architecture detection (`x86_64` / `aarch64` glibc / native Termux Bionic), enforced `set -e`, resolved `pkg-config` dynamically, and switched Mesa source downloads to `archive.mesa3d.org` to avoid GitLab HTTP 429 rate limits.
+* **KernelSU & APatch:** Includes both `/vendor` and `/system/vendor` layouts with `same_process_hal_file` SELinux contexts.
+
+### Build Info
+* All binaries stripped using `aarch64-unknown-linux-android-strip --strip-unneeded`.
+* Compiled using **GCC 16** (`AmanoTeam/android-gcc-cross`) and linked with **LLD**.
+
+### Credits
+* **Build & Maintenance:** [**v3kt0r-87 (Shankar Vallabhan)**](https://github.com/v3kt0r-87)
+* **Runtime Env Loader:** [**Vauzi-17**](https://github.com/Vauzi-17)
+* **Telegram:** [@VEKTOR_87](https://t.me/VEKTOR_87)
+* **Community Group:** [adreno_driver](https://t.me/adreno_driver_support_group)
+
+---
+
 **Dec 04, 2026**: Mesa v26.3.1 (Android GCC 16 + LLD)
 
 ## KernelSU, Magisk, and APatch supported
