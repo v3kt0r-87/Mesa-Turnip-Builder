@@ -1,13 +1,13 @@
 #!/bin/bash -e
+set -e
 
 # Define colors for terminal output
 green='\033[0;32m'
 red='\033[0;31m'
 nocolor='\033[0m'
 
-# Define Android GCC toolchain download URL
+# Define Android GCC toolchain directory and target SDK
 gccdir="android-gcc-cross"
-gccver="https://github.com/AmanoTeam/android-gcc-cross/releases/latest/download/x86_64-unknown-linux-gnu.tar.xz"
 sdkver="34"
 
 # Define Mesa version and download URL
@@ -61,6 +61,28 @@ fi
 
 [ -t 1 ] && sleep 0.25 || true
 [ -t 1 ] && clear || true
+
+# Detect host architecture for the Android GCC cross-toolchain
+host_arch="$(uname -m)"
+case "$host_arch" in
+    x86_64)
+        gcc_host="x86_64-unknown-linux-gnu"
+        ;;
+    aarch64|arm64)
+        # Use Bionic toolchain only for native Termux; glibc distros (incl. Cortex) need -gnu
+        if [ "$(uname -o 2>/dev/null)" = "Android" ] && ! ldd --version 2>&1 | grep -qiE 'glibc|gnu libc'; then
+            gcc_host="aarch64-unknown-linux-android"
+        else
+            gcc_host="aarch64-unknown-linux-gnu"
+        fi
+        ;;
+    *)
+        echo -e "$red Unsupported host architecture: $host_arch (expected x86_64 or aarch64/arm64) $nocolor"
+        exit 1
+        ;;
+esac
+gccver="https://github.com/AmanoTeam/android-gcc-cross/releases/latest/download/${gcc_host}.tar.xz"
+echo -e "$green Detected host: $host_arch ($gcc_host) $nocolor" $'\n'
 
 # Clean work directory if it exists
 if [ -d "$workdir" ]; then
@@ -119,7 +141,7 @@ cpp = ['ccache', '$TARGET_CXX', '-fno-exceptions', '-fno-unwind-tables', '-fno-a
 c_ld = 'lld'
 cpp_ld = 'lld'
 strip = '$TARGET_STRIP'
-pkg-config = ['env', 'PKG_CONFIG_LIBDIR=$workdir/$gccdir/pkg-config', '/usr/bin/pkg-config']
+pkg-config = ['env', 'PKG_CONFIG_LIBDIR=$workdir/$gccdir/pkg-config', '$(command -v pkg-config)']
 
 [host_machine]
 system = 'android'
