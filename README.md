@@ -6,12 +6,12 @@ Simple Bash script to build Turnip Vulkan drivers for Magisk,KernelSU and Androi
 
 ## Branches
 
-`stable-gcc-build` (GCC 16 + LLD) is now the **default** branch (~491 MiB smaller toolchain download vs. Android NDK r30). `legacy-ndk-build` (Android NDK) is kept for legacy reference and will be deprecated/phased out once GCC reaches full feature parity (including LTO).
+`stable-gcc-build` (GCC 16 + LLD) is now the **default** branch (~491 MiB smaller toolchain download vs. Android NDK r30). `legacy-ndk-build` (Android NDK) is **deprecated as of Dec 25, 2026** and kept for historical reference only.
 
 | Branch | Toolchain | Output Archives | Status |
 |---|---|---|---|
 | `stable-gcc-build` | [AmanoTeam/android-gcc-cross](https://github.com/AmanoTeam/android-gcc-cross) (GCC 16 + LLD) | `Turnip-<ver>-gcc-MAGISK-KSU.zip`<br>`Turnip-<ver>-gcc-EMULATOR.zip` | **Default / Stable** |
-| `legacy-ndk-build` | Android NDK (r30 / Clang + LLD) | `Turnip-<ver>-MAGISK-KSU.zip`<br>`Turnip-<ver>-EMULATOR.zip` | Legacy (to be deprecated) |
+| `legacy-ndk-build` | Android NDK (r30 / Clang + LLD) | `Turnip-<ver>-MAGISK-KSU.zip`<br>`Turnip-<ver>-EMULATOR.zip` | Deprecated (Dec 25, 2026) |
 
 ## What's New
 
