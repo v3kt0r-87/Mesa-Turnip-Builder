@@ -264,8 +264,6 @@ if [ -f /data/adb/magisk/util_functions.sh ]; then
   . /data/adb/magisk/util_functions.sh
 elif [ -f /data/adb/ksu/util_functions.sh ]; then
   . /data/adb/ksu/util_functions.sh
-elif [ -f /data/adb/ap/util_functions.sh ]; then
-  . /data/adb/ap/util_functions.sh
 else
   require_new_magisk
 fi

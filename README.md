@@ -45,7 +45,7 @@ Check the [Notes](#notes) section below for prerequisites.
 
 - **Important:** Android 15 (SDK 35) is needed for full Vulkan 1.4 support.
 - Requires Android 14+ (SDK 34+) to install the root module.
-- Supports Magisk v25.2+, KernelSU, and APatch.
+- Supports Magisk v25.2+ and KernelSU.
 - Recommended build environment: Ubuntu 24.04 / 26.04 or any compatible Linux distribution.
 - Ensure a stable internet connection for downloading the Android GCC toolchain and Mesa source.
 
