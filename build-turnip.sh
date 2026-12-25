@@ -224,11 +224,8 @@ patchelf --set-soname "$DRIVER_FILE" "$DRIVER_FILE"
 
 echo "Prepare magisk module structure..." $'\n'
 p1="system/vendor/lib64/hw"
-p2="vendor/lib64/hw"
 mkdir -p "$magiskdir/$p1"
-mkdir -p "$magiskdir/$p2"
 cp "$workdir/vulkan.adreno.so" "$magiskdir/$p1/"
-cp "$workdir/vulkan.adreno.so" "$magiskdir/$p2/"
 cd "$magiskdir"
 
 meta="META-INF/com/google/android"
@@ -295,7 +292,7 @@ cat <<EOF >"module.prop"
 id=turnip-mesa-gcc
 name=Freedreno Turnip Vulkan Driver GCC
 version=v${mesa_ver}-gcc
-versionCode=20261224
+versionCode=20261226
 author=V3KT0R-87
 description=Turnip is an open-source vulkan driver for devices with Adreno 6xx-8xx GPUs.
 updateJson=https://raw.githubusercontent.com/v3kt0r-87/Mesa-Turnip-Builder/refs/heads/stable-gcc-build/update.json
@@ -330,11 +327,6 @@ ui_print ""
 sleep 1.25
 set_perm_recursive $MODPATH/system 0 0 0755 0644
 set_perm $MODPATH/system/vendor/lib64/hw/vulkan.adreno.so 0 0 0644 u:object_r:same_process_hal_file:s0
-
-if [ -d "$MODPATH/vendor" ]; then
-    set_perm_recursive $MODPATH/vendor 0 0 0755 0644
-    set_perm $MODPATH/vendor/lib64/hw/vulkan.adreno.so 0 0 0644 u:object_r:same_process_hal_file:s0
-fi
 
 ui_print ""
 ui_print " Cleaning GPU Cache ... Please wait!"

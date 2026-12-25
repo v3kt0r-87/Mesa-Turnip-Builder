@@ -1,3 +1,24 @@
+**Dec 26, 2026**: Mesa v26.3.3 Hotfix (Module Packaging Fix)
+
+## KernelSU, Magisk, and APatch supported
+## Android 14 and above required to install
+
+* **Packaging Fix (Removed Duplicate `vendor/`):** Removed the redundant top-level `vendor/lib64/hw` directory from the Magisk/KernelSU module zip and kept only `system/vendor/lib64/hw/vulkan.adreno.so`. Previously, shipping both caused `install_module` to move `system/vendor` inside the existing `vendor/` directory, producing a nested `vendor/vendor/lib64/hw/vulkan.adreno.so` path that could trigger display/SystemUI crashes on OverlayFS-based metamodules (such as Hybrid Mount) and doubled the archive size.
+* **Installer Cleanup:** Removed the unused `$MODPATH/vendor` permission block from `customize.sh` and bumped `versionCode` to `20261226`.
+* **Turnip (Vulkan driver):** Unchanged Mesa 26.3.3 stable build, compiled with Android GCC 16 (`AmanoTeam/android-gcc-cross`), LLD linker, AArch64 TLSDESC (`-mtls-dialect=desc`), `-O2` with `b_ndebug=true`, and static C++ runtime (`-static-libstdc++`).
+
+### Build Info
+* All binaries stripped using `aarch64-unknown-linux-android-strip --strip-unneeded`.
+* Compiled using **GCC 16** (`AmanoTeam/android-gcc-cross`) and linked with **LLD**.
+
+### Credits
+* **Build & Maintenance:** [**v3kt0r-87 (Shankar Vallabhan)**](https://github.com/v3kt0r-87)
+* **Runtime Env Loader:** [**Vauzi-17**](https://github.com/Vauzi-17)
+* **Telegram:** [@VEKTOR_87](https://t.me/VEKTOR_87)
+* **Community Group:** [adreno_driver](https://t.me/adreno_driver_support_group)
+
+---
+
 **Dec 24, 2026**: Mesa v26.3.3 (Android GCC 16 + LLD)
 
 ## KernelSU, Magisk, and APatch supported
